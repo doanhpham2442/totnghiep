@@ -485,10 +485,10 @@ const music = (function () {
     const ic = document.createElement("div");
     ic.className = "ic";
     ic.innerHTML = `<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.5-9.2C1 8 3.2 4.5 6.8 4.5c2 0 3.7 1.1 5.2 3 1.5-1.9 3.2-3 5.2-3 3.6 0 5.8 3.5 4.3 6.8-2 4.6-9.5 9.2-9.5 9.2Z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
-    const h = Object.assign(document.createElement("h3"), { textContent: attending ? `Cảm ơn ${name} đã nhận lời tham dự!` : `Cảm ơn ${name} đã gửi lời chúc!` });
+    const h = Object.assign(document.createElement("h3"), { textContent: attending ? `Cảm ơn ${name} đã nhận\u00a0lời tham\u00a0dự!` : `Cảm ơn ${name} đã gửi\u00a0lời\u00a0chúc!` });
     const p = Object.assign(document.createElement("p"), { textContent: attending
-      ? "Sự hiện diện của bạn là món quà tuyệt vời nhất! ❤️"
-      : "Rất tiếc vì bạn không thể đến, hy vọng chúng ta sẽ sớm có dịp hội ngộ nhé! 💗" });
+      ? "Sự hiện diện của bạn là món quà tuyệt\u00a0vời\u00a0nhất!\u00a0❤️"
+      : "Rất tiếc vì bạn không thể đến, hy vọng chúng ta sẽ sớm có dịp hội\u00a0ngộ\u00a0nhé!\u00a0💗" });
     t.append(ic, h, p);
     if (!savedToServer) {
       t.append(Object.assign(document.createElement("p"), { className: "warn", textContent: "⚠ Chưa kết nối Upstash Redis trên Vercel: lời chúc đang lưu tạm trên thiết bị này." }));
