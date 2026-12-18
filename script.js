@@ -382,7 +382,7 @@ const music = (function () {
 
   const render = () => {
     wrap.hidden = !items.length;
-    if (title) title.textContent = serverReady ? `LỜI CHÚC TỪ MỌI NGƯỜI (${items.length})` : "LỜI CHÚC TRÊN THIẾT BỊ NÀY";
+    if (title) title.textContent = serverReady ? "LỜI CHÚC TỪ MỌI NGƯỜI" : "LỜI CHÚC TRÊN THIẾT BỊ NÀY";
     list.innerHTML = "";
     items.forEach((w) => {
       const li = document.createElement("li");
