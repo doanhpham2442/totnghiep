@@ -136,7 +136,9 @@ body.opened .poster-slot{opacity:1;transition:opacity .6s}
 .btn:disabled{opacity:.6;cursor:wait}
 
 /* Wishes */
-.wish-intro{max-width:440px;margin:0 auto;font-size:clamp(.88rem,3.4vw,.95rem);display:grid;gap:8px;text-wrap:pretty}
+.wish-intro{max-width:480px;margin:0 auto;font-family:var(--serif);font-size:clamp(.95rem,3.7vw,1.06rem);line-height:1.72;display:grid;gap:8px;text-wrap:pretty}
+.wish-intro b{font-weight:600}
+.wish-intro p:not(:first-child){font-style:italic}
 .form{padding:clamp(18px,5vw,32px);border-radius:18px;display:grid;gap:clamp(18px,4vw,24px)}
 label,legend{display:block;margin-bottom:8px;font-size:11px;letter-spacing:clamp(.14em,.6vw,.25em);color:var(--sky)}
 input[type=text],input:not([type]),textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);padding:12px 14px;border-radius:12px;
