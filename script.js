@@ -359,27 +359,58 @@ const music = (function () {
 /* ---------- Lời chúc / xác nhận ---------- */
 (function () {
   const KEY = "tn-thanhanh-wishes";
-  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } };
-  const form = $("#rsvp"), list = $("#wish-list"), wrap = $("#wish-list-wrap");
-  const msg = $("#f-msg");
+  const API = "/api/wishes";
+  const loadLocal = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } };
+  const saveLocal = (items) => { try { localStorage.setItem(KEY, JSON.stringify(items.slice(0, 60))); } catch {} };
+
+  const form = $("#rsvp"), list = $("#wish-list"), wrap = $("#wish-list-wrap"), title = $("#wish-list-title");
+  const msg = $("#f-msg"), btn = form.querySelector('button[type="submit"]');
   msg.addEventListener("input", () => ($("#f-count").textContent = msg.value.length));
 
+  let serverReady = false;
+  let items = loadLocal();
+
+  const fmtTime = (ts) => {
+    if (!ts) return "";
+    const d = new Date(Number(ts) + 7 * 3600e3);
+    if (Number.isNaN(d.getTime())) return "";
+    const p = (n) => String(n).padStart(2, "0");
+    return `${p(d.getUTCDate())}-${p(d.getUTCMonth() + 1)} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
+  };
+
   const render = () => {
-    const items = load();
     wrap.hidden = !items.length;
+    if (title) title.textContent = serverReady ? `LỜI CHÚC TỪ MỌI NGƯỜI (${items.length})` : "LỜI CHÚC TRÊN THIẾT BỊ NÀY";
     list.innerHTML = "";
     items.forEach((w) => {
-      const li = document.createElement("li"); li.className = "glass";
-      const m = document.createElement("p"); m.className = "m"; m.textContent = `“${w.message}”`;
-      const by = document.createElement("p"); by.className = "by";
-      const n = document.createElement("span"); n.textContent = w.name;
-      const e = document.createElement("em"); e.className = w.attending ? "y" : ""; e.textContent = w.attending ? "✦ Sẽ tham dự" : "♡ Gửi lời chúc";
-      by.append(n, e); li.append(m, by); list.append(li);
+      const li = document.createElement("li");
+      const head = document.createElement("div"); head.className = "wish-head";
+      const author = document.createElement("span"); author.className = "wish-author"; author.textContent = w.name;
+      const time = document.createElement("span"); time.className = "wish-time"; time.textContent = fmtTime(w.createdAt);
+      head.append(author, time);
+      const m = document.createElement("p"); m.className = "wish-msg"; m.textContent = w.message;
+      li.append(head, m);
+      list.append(li);
     });
   };
-  render();
 
-  form.addEventListener("submit", (ev) => {
+  const syncFromServer = async () => {
+    try {
+      const res = await fetch(API, { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && data.configured) {
+        serverReady = true;
+        items = Array.isArray(data.items) ? data.items : [];
+        render();
+      }
+    } catch {}
+  };
+
+  render();
+  syncFromServer();
+
+  form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const name = $("#f-name").value.trim(), message = msg.value.trim();
     const att = form.elements.att.value;
@@ -392,7 +423,35 @@ const music = (function () {
     if (errs.name || errs.msg || errs.att) return;
 
     const attending = att === "1";
-    try { localStorage.setItem(KEY, JSON.stringify([{ name, message, attending }, ...load()].slice(0, 60))); } catch {}
+    const originalText = btn.textContent;
+    btn.disabled = true; btn.textContent = "Đang gửi…";
+
+    let savedToServer = false;
+    let newItem = { name, message, attending, createdAt: Date.now() };
+
+    try {
+      const res = await fetch(API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, message, attending }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.ok && data.item) {
+          savedToServer = true;
+          serverReady = true;
+          newItem = data.item;
+        }
+      }
+    } catch {}
+
+    btn.disabled = false; btn.textContent = originalText;
+
+    items = [newItem, ...items].slice(0, 200);
+    if (!savedToServer) saveLocal(items);
+    render();
+    list.scrollTop = 0;
+
     const last = name.split(/\s+/).pop();
     const t = $("#thanks");
     t.innerHTML = "";
@@ -401,10 +460,17 @@ const music = (function () {
     const p = Object.assign(document.createElement("p"), { textContent: attending
       ? "Mình rất mong được gặp bạn vào ngày 26/12. Sự hiện diện của bạn là món quà tuyệt vời nhất."
       : "Mình rất tiếc vì không có bạn bên cạnh, nhưng những lời chúc của bạn khiến mình thật sự trân trọng." });
-    const w = Object.assign(document.createElement("p"), { className: "warn", textContent: "⚠ Chưa kết nối máy chủ: lời chúc chỉ lưu tạm trên thiết bị này và chưa được gửi đến chủ thiệp." });
-    t.append(ic, h, p, w);
+    t.append(ic, h, p);
+    if (!savedToServer) {
+      t.append(Object.assign(document.createElement("p"), { className: "warn", textContent: "⚠ Chưa kết nối Upstash Redis trên Vercel: lời chúc đang lưu tạm trên thiết bị này." }));
+    }
+    const again = Object.assign(document.createElement("button"), { type: "button", className: "btn btn-ghost", textContent: "Gửi thêm lời chúc" });
+    again.addEventListener("click", () => {
+      form.reset(); $("#f-count").textContent = "0";
+      t.hidden = true; form.hidden = false;
+    });
+    t.append(again);
     form.hidden = true; t.hidden = false;
-    render();
   });
 })();
 

@@ -9,6 +9,7 @@
   --sans:'Inter',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;overflow-x:clip}
 body{font-family:var(--sans);color:var(--ink);background:#e3eefb;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 body.locked{overflow:hidden;height:100svh}
@@ -157,14 +158,26 @@ fieldset{border:0;min-width:0}
 .thanks h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.25rem,4.5vw,1.6rem);line-height:1.35;text-wrap:balance}
 .thanks p{margin-top:12px;font-size:.9rem;font-weight:300}
 .thanks .warn{margin:20px auto 0;max-width:420px;padding:10px 14px;font-size:12px;border-radius:12px;background:rgba(255,214,140,.3);border:1px solid rgba(230,170,60,.4);color:#8a5a10}
-.wish-list{list-style:none;display:grid;gap:12px}
-@media(min-width:640px){.wish-list{grid-template-columns:1fr 1fr}}
-.wish-list li{padding:16px;border-radius:14px;min-width:0}
-.wish-list .m{font-size:.9rem;font-weight:300;white-space:pre-line;overflow-wrap:anywhere}
-.wish-list .by{margin-top:12px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 12px;font-size:12px;font-weight:500}
-.wish-list .by span{overflow-wrap:anywhere}
-.wish-list .by em{font-style:normal;color:var(--ink-soft);font-weight:400;white-space:nowrap}
-.wish-list .by em.y{color:var(--rose)}
+.wish-feed{position:relative}
+.wish-list{list-style:none;display:flex;flex-direction:column;gap:14px;max-height:460px;overflow-y:auto;padding:4px 8px 18px 2px;
+  scrollbar-width:thin;scrollbar-color:rgba(130,150,180,.55) rgba(255,255,255,.45)}
+.wish-list::-webkit-scrollbar{width:7px}
+.wish-list::-webkit-scrollbar-track{background:rgba(255,255,255,.45);border-radius:999px}
+.wish-list::-webkit-scrollbar-thumb{background:rgba(130,150,180,.55);border-radius:999px}
+.wish-list::-webkit-scrollbar-thumb:hover{background:rgba(111,159,207,.8)}
+.wish-list li{padding:16px 20px;border-radius:16px;min-width:0;
+  background:rgba(255,255,255,.76);border:1px solid rgba(173,202,236,.6);
+  box-shadow:0 4px 16px rgba(130,165,210,.1)}
+.wish-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.wish-author{font-size:1rem;font-weight:600;color:#2f3a4d;overflow-wrap:anywhere}
+.wish-time{font-size:12px;color:#8ea6c4;font-variant-numeric:tabular-nums;white-space:nowrap;flex-shrink:0}
+.wish-msg{margin-top:8px;font-size:.94rem;line-height:1.55;font-weight:400;color:#687f9f;white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:480px){
+  .wish-list{max-height:420px;gap:12px;padding:2px 4px 14px 2px}
+  .wish-list li{padding:14px 16px}
+  .wish-author{font-size:.95rem}
+  .wish-msg{font-size:.9rem}
+}
 
 /* Footer */
 .foot{padding-bottom:max(72px,calc(56px + env(safe-area-inset-bottom)))}
