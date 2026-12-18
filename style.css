@@ -188,7 +188,7 @@ fieldset{border:0;min-width:0}
 
 /* Footer */
 .foot{padding-bottom:max(72px,calc(56px + env(safe-area-inset-bottom)))}
-.foot-p{max-width:440px;margin:16px auto 0;font-size:clamp(.86rem,3.3vw,.92rem);font-weight:300;text-wrap:pretty}
+.foot-p{max-width:480px;margin:16px auto 0;font-family:var(--serif);font-style:italic;font-size:clamp(.95rem,3.7vw,1.06rem);line-height:1.75;font-weight:400;color:var(--ink);text-wrap:pretty}
 .foot-name{margin-top:clamp(28px,6vw,40px);font-family:var(--serif);font-size:clamp(1.1rem,4.2vw,1.3rem);letter-spacing:clamp(.08em,.4vw,.14em);margin-bottom:4px}
 .foot-btns{display:flex;flex-direction:column;align-items:center;gap:12px;justify-content:center;margin-top:28px}
 .foot-btns .btn{margin-top:0;width:min(100%,260px)}
