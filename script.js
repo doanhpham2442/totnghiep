@@ -7,8 +7,8 @@ const CFG = {
   endISO: "2026-12-26T12:00:00+07:00",
   schoolVi: "Trường Đại học Công nghệ Giao thông Vận tải",
   address: "54 Triều Khúc, Thanh Xuân, Hà Nội",
-  // Nếu có file nhạc, đặt tại /music.mp3 — không có thì dùng nhạc tổng hợp nhẹ nhàng
-  musicUrl: "music.mp3",
+  // File nhạc nền trong thư mục assets
+  musicUrl: "assets/music.mp3",
 };
 /* =================================== */
 
@@ -155,7 +155,7 @@ $$(".reveal").forEach((el) => (io ? io.observe(el) : el.classList.add("in")));
   });
 
   // Các vùng có nội dung (thiệp, chữ, thẻ, nút) — bướm tránh ra, chỉ bay ở khoảng trống
-  const AVOID = ".poster-slot,.cal,.cd-grid,.day-msg,.title,.kicker,.addr,.map-box,.wish-intro,.form,.thanks,.wish-list li,.foot-p,.foot-name,.foot-btns .btn,.btn-primary";
+  const AVOID = ".poster-slot,.cal,.cd-grid,.day-msg,.title,.kicker,.addr,.map-box,.wish-intro,.form,.thanks,.wish-list li,.foot-p,.foot-name,.foot-btns .btn,.btn-primary,.music-btn";
   let obst = [];
   const PAD = 14, ZONE = 70;
   function scan() {
@@ -262,18 +262,58 @@ $$(".reveal").forEach((el) => (io ? io.observe(el) : el.classList.add("in")));
   raf = requestAnimationFrame(frame);
 })();
 
-/* ---------- Nhạc nền ---------- */
-// Đặt file nhạc tên "music.mp3" cạnh index.html. Nhạc tự phát khi bấm mở thiệp; không có file thì im lặng.
+/* ---------- Nhạc nền & nút bật/tắt ---------- */
 const music = (function () {
+  const btn = $("#music-btn");
   let audio = null;
-  return {
-    play() {
-      try {
-        audio ||= Object.assign(new Audio(CFG.musicUrl), { loop: true, volume: 0.7 });
-        audio.play().catch(() => {});
-      } catch {}
-    },
+  let playing = false;
+
+  const ensure = () => {
+    if (!audio) {
+      audio = new Audio(CFG.musicUrl);
+      audio.loop = true;
+      audio.volume = 0.7;
+      audio.preload = "auto";
+    }
+    return audio;
   };
+
+  const sync = () => {
+    if (!btn) return;
+    btn.classList.toggle("playing", playing);
+    btn.classList.toggle("muted", !playing);
+    btn.setAttribute("aria-pressed", String(!playing));
+    btn.setAttribute("aria-label", playing ? "Tắt nhạc nền" : "Bật nhạc nền");
+  };
+
+  const showBtn = () => btn && btn.classList.add("show");
+
+  const start = () => {
+    showBtn();
+    try {
+      const p = ensure().play();
+      playing = true;
+      sync();
+      if (p && p.catch) {
+        p.catch(() => { playing = false; sync(); });
+      }
+    } catch {
+      playing = false;
+      sync();
+    }
+  };
+
+  const pause = () => {
+    if (audio) audio.pause();
+    playing = false;
+    sync();
+  };
+
+  if (btn) {
+    btn.addEventListener("click", () => (playing ? pause() : start()));
+  }
+
+  return { play: start, pause };
 })();
 
 /* ---------- Phong bì mở thư ---------- */

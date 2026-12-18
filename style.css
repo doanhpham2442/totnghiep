@@ -224,6 +224,31 @@ fieldset{border:0;min-width:0}
 .flyer{position:fixed;z-index:55;pointer-events:none;will-change:transform}
 .flyer .poster{width:100%;height:100%}
 
+/* ===== Music toggle button ===== */
+.music-btn{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:60;
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  color:#5d8fc6;background:rgba(255,255,255,.64);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(217,163,186,.55);
+  box-shadow:0 8px 24px rgba(111,159,207,.24),0 0 0 1px rgba(255,255,255,.8) inset;
+  opacity:0;transform:scale(.85);pointer-events:none;
+  transition:opacity .45s ease,transform .25s ease,background .2s,border-color .2s,color .2s,box-shadow .2s}
+.music-btn.show{opacity:1;transform:none;pointer-events:auto}
+.music-btn:hover{background:rgba(255,255,255,.85);border-color:var(--rose);transform:translateY(-2px);box-shadow:0 10px 28px rgba(217,163,186,.35)}
+.music-btn:active{transform:scale(.95)}
+.music-btn:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.music-btn svg{width:20px;height:20px;display:block}
+.music-btn .ic-off{display:none}
+.music-btn.muted{color:var(--ink-soft);border-color:rgba(138,120,148,.32);background:rgba(255,255,255,.52)}
+.music-btn.muted .ic-on{display:none}
+.music-btn.muted .ic-off{display:block}
+.music-btn.playing::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(217,163,186,.45);
+  pointer-events:none;animation:m-ring 2.6s ease-out infinite}
+@keyframes m-ring{0%{transform:scale(.96);opacity:.7}100%{transform:scale(1.26);opacity:0}}
+@media(min-width:640px){
+  .music-btn{right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));width:48px;height:48px}
+  .music-btn svg{width:21px;height:21px}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
