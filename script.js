@@ -367,7 +367,9 @@ const music = (function () {
   const msg = $("#f-msg"), btn = form.querySelector('button[type="submit"]');
   msg.addEventListener("input", () => ($("#f-count").textContent = msg.value.length));
 
+  const adminKey = new URLSearchParams(location.search).get("admin") || "";
   let serverReady = false;
+  let isAdmin = false;
   let items = loadLocal();
 
   const fmtTime = (ts) => {
@@ -386,8 +388,32 @@ const music = (function () {
       const li = document.createElement("li");
       const head = document.createElement("div"); head.className = "wish-head";
       const author = document.createElement("span"); author.className = "wish-author"; author.textContent = w.name;
+      const meta = document.createElement("span"); meta.className = "wish-meta";
       const time = document.createElement("span"); time.className = "wish-time"; time.textContent = fmtTime(w.createdAt);
-      head.append(author, time);
+      meta.append(time);
+      if (isAdmin && serverReady) {
+        const del = Object.assign(document.createElement("button"), { type: "button", className: "wish-del", textContent: "Xóa" });
+        del.addEventListener("click", async () => {
+          if (!confirm(`Xóa lời chúc của "${w.name}"?`)) return;
+          del.disabled = true; del.textContent = "…";
+          try {
+            const res = await fetch(API, {
+              method: "DELETE",
+              headers: { "Content-Type": "application/json", "x-admin-key": adminKey },
+              body: JSON.stringify({ createdAt: w.createdAt, name: w.name }),
+            });
+            if (res.ok) {
+              items = items.filter((x) => !(x.createdAt === w.createdAt && x.name === w.name));
+              render();
+              return;
+            }
+          } catch {}
+          del.disabled = false; del.textContent = "Xóa";
+          alert("Không xóa được lời chúc, vui lòng thử lại.");
+        });
+        meta.append(del);
+      }
+      head.append(author, meta);
       const m = document.createElement("p"); m.className = "wish-msg"; m.textContent = w.message;
       li.append(head, m);
       list.append(li);
@@ -396,11 +422,13 @@ const music = (function () {
 
   const syncFromServer = async () => {
     try {
-      const res = await fetch(API, { cache: "no-store" });
+      const headers = adminKey ? { "x-admin-key": adminKey } : {};
+      const res = await fetch(API, { cache: "no-store", headers });
       if (!res.ok) return;
       const data = await res.json();
       if (data && data.configured) {
         serverReady = true;
+        isAdmin = Boolean(data.isAdmin);
         items = Array.isArray(data.items) ? data.items : [];
         render();
       }

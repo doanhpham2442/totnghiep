@@ -44,10 +44,18 @@ function json(data, status = 200) {
   });
 }
 
-export async function GET() {
+function isAuthorizedAdmin(request) {
+  const secret = process.env.ADMIN_KEY || "";
+  if (!secret) return false;
+  const given = request.headers.get("x-admin-key") || "";
+  return given.length > 0 && given === secret;
+}
+
+export async function GET(request) {
   const cfg = getRedisConfig();
+  const isAdmin = isAuthorizedAdmin(request);
   if (!cfg) {
-    return json({ configured: false, items: [] }, 200);
+    return json({ configured: false, isAdmin, items: [] }, 200);
   }
   try {
     const data = await redisCmd(cfg, ["LRANGE", LIST_KEY, 0, MAX_ITEMS - 1]);
@@ -61,9 +69,50 @@ export async function GET() {
         }
       } catch {}
     }
-    return json({ configured: true, items }, 200);
+    return json({ configured: true, isAdmin, items }, 200);
   } catch (err) {
-    return json({ configured: true, error: "Không thể tải lời chúc lúc này.", items: [] }, 500);
+    return json({ configured: true, isAdmin, error: "Không thể tải lời chúc lúc này.", items: [] }, 500);
+  }
+}
+
+export async function DELETE(request) {
+  const cfg = getRedisConfig();
+  if (!cfg) {
+    return json({ error: "Chưa kết nối Upstash Redis." }, 503);
+  }
+  if (!isAuthorizedAdmin(request)) {
+    return json({ error: "Không có quyền xóa (sai hoặc chưa đặt ADMIN_KEY)." }, 403);
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "Dữ liệu không hợp lệ." }, 400);
+  }
+
+  const targetTs = Number(body?.createdAt);
+  const targetName = String(body?.name ?? "");
+
+  try {
+    const data = await redisCmd(cfg, ["LRANGE", LIST_KEY, 0, MAX_ITEMS - 1]);
+    const raw = Array.isArray(data?.result) ? data.result : [];
+    const matched = raw.find((entry) => {
+      try {
+        const p = typeof entry === "string" ? JSON.parse(entry) : entry;
+        return Number(p?.createdAt) === targetTs && String(p?.name ?? "") === targetName;
+      } catch {
+        return false;
+      }
+    });
+    if (!matched) {
+      return json({ error: "Không tìm thấy lời chúc cần xóa." }, 404);
+    }
+    const rawValue = typeof matched === "string" ? matched : JSON.stringify(matched);
+    await redisCmd(cfg, ["LREM", LIST_KEY, 1, rawValue]);
+    return json({ ok: true }, 200);
+  } catch {
+    return json({ error: "Không xóa được lời chúc, vui lòng thử lại." }, 500);
   }
 }
 
