@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Trân trọng kính mời bạn đến tham dự lễ tốt nghiệp của Nguyễn Thị Thanh Anh – 26/12/2026.">
+<meta property="og:title" content="Thiệp mời tốt nghiệp – Nguyễn Thị Thanh Anh">
+<meta property="og:description" content="Trân trọng kính mời bạn đến tham dự lễ tốt nghiệp của mình ✨">
+<title>Thiệp Tốt Nghiệp Thanh Anh</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Dancing+Script:wght@500;600&family=Cinzel:wght@500;600;700&family=Pinyon+Script&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<!-- Poster template (dùng lại cho phong bì, hero và hiệu ứng bay) -->
+<template id="poster-tpl">
+  <div class="poster">
+    <div class="poster-frame"></div>
+    <img class="p-logo" src="assets/logo.png" alt="Logo Trường Đại học Công nghệ Giao thông Vận tải">
+    <p class="p-school">TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GIAO THÔNG VẬN TẢI</p>
+    <h2 class="p-grad">GRADUATION</h2>
+    <p class="p-inv"><i></i><span>INVITATION</span><i></i></p>
+    <div class="p-arch"><img src="assets/photo.png" alt=""></div>
+    <h3 class="p-name">Nguyễn Thị Thanh Anh</h3>
+    <div class="p-swoosh"></div>
+    <div class="p-row">
+      <div class="p-day"><b>THỨ BẢY</b><span>SATURDAY</span></div><i class="vl"></i>
+      <div class="p-dt">26/12/2026</div><i class="vl"></i>
+      <div class="p-tm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>07:00 – 12:00</div>
+    </div>
+    <p class="p-loc"><span class="loc-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5Z" fill="currentColor"/></svg>TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GIAO THÔNG VẬN TẢI</span></p>
+    <p class="p-addr">54 Triều Khúc, Thanh Xuân, Hà Nội.</p>
+    <p class="p-end">Rất hân hạnh được đón tiếp!</p>
+    <div class="fx"><i class="fx-sweep"></i><i class="fx-sweep s2"></i></div>
+  </div>
+</template>
+
+<!-- Backdrop -->
+<div class="backdrop" aria-hidden="true">
+  <div class="backdrop-mist m1"></div><div class="backdrop-mist m2"></div>
+  <div class="backdrop-shine"></div>
+  <div id="bubbles"></div>
+  <div class="backdrop-vignette"></div>
+</div>
+
+<div class="page">
+  <!-- HERO -->
+  <header class="hero">
+    <canvas class="sparkles" data-count="55" aria-hidden="true"></canvas>
+    <h1 class="sr-only">Graduation Invitation – Nguyễn Thị Thanh Anh – 26 December 2026, 07:00–12:00, Trường Đại học Công nghệ Giao thông Vận tải, 54 Triều Khúc, Thanh Xuân, Hà Nội</h1>
+    <div class="poster-slot" id="poster-slot"></div>
+  </header>
+
+  <main class="bg-page">
+    <canvas class="sparkles" data-count="40" aria-hidden="true"></canvas>
+    <div class="main-inner">
+
+      <!-- COUNTDOWN -->
+      <section id="countdown" class="sec center">
+        <div class="reveal">
+          <h2 class="title">COUNTDOWN TO THE SPECIAL DAY!</h2>
+          <div class="rule"></div>
+          <div class="glass cal" role="img" aria-label="Lịch tháng 12 năm 2026, ngày 26 được đánh dấu">
+            <p class="cal-month">DECEMBER 2026</p>
+            <div class="cal-grid" id="cal-grid"></div>
+          </div>
+          <div id="cd-wrap">
+            <div class="cd-grid" role="timer" aria-live="off">
+              <div class="glass cd"><div class="cd-num"><span id="cd-d">00</span></div><p>DAYS</p></div>
+              <div class="glass cd"><div class="cd-num"><span id="cd-h">00</span></div><p>HOURS</p></div>
+              <div class="glass cd"><div class="cd-num"><span id="cd-m">00</span></div><p>MINUTES</p></div>
+              <div class="glass cd"><div class="cd-num"><span id="cd-s">00</span></div><p>SECONDS</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOCATION -->
+      <section id="location" class="sec center">
+        <div class="reveal">
+          <p class="kicker">LOCATION</p>
+          <div class="glass map-box">
+            <div class="map-card">
+              <p class="map-name"><span class="mc-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5Z" fill="currentColor"/></svg>Trường Đại học Công nghệ Giao thông Vận tải</span></p>
+              <p class="map-addr">54 Triều Khúc, Thanh Xuân, Hà Nội</p>
+              <p class="map-time">Thứ Bảy, 26/12/2026 · 07:00 – 12:00</p>
+            </div>
+          </div>
+          <a id="map-link" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View on Google Maps</a>
+        </div>
+      </section>
+
+      <!-- WISHES -->
+      <section id="wishes" class="sec narrow">
+        <div class="reveal center">
+          <h2 class="title">LEAVE YOUR WISHES</h2>
+          <div class="rule"></div>
+          <div class="wish-intro">
+            <p><b>Rất mong có bạn đến chung vui cùng mình!</b></p>
+            <p>Xin vui lòng xác nhận sự có mặt của bạn để mình chuẩn bị đón tiếp một cách chu đáo nhất.</p>
+            <p>Xin cảm ơn!</p>
+          </div>
+        </div>
+        <div class="reveal" style="margin-top:32px">
+          <form id="rsvp" class="glass form" novalidate>
+            <div>
+              <label for="f-name">TÊN CỦA BẠN LÀ GÌ?</label>
+              <input id="f-name" maxlength="80" placeholder="Nhập tên của bạn" autocomplete="name">
+              <p class="err" id="e-name" role="alert"></p>
+            </div>
+            <div>
+              <label for="f-msg">LỜI CHÚC DÀNH CHO MÌNH</label>
+              <textarea id="f-msg" rows="4" maxlength="600" placeholder="Viết lời chúc của bạn…"></textarea>
+              <p class="count"><span id="f-count">0</span>/600</p>
+              <p class="err" id="e-msg" role="alert"></p>
+            </div>
+            <fieldset>
+              <legend>XÁC NHẬN THAM DỰ</legend>
+              <div class="radios">
+                <label class="radio"><input type="radio" name="att" value="1"> Mình sẽ tham dự.</label>
+                <label class="radio"><input type="radio" name="att" value="0"> Rất tiếc, mình không thể tham dự.</label>
+              </div>
+              <p class="err" id="e-att" role="alert"></p>
+            </fieldset>
+            <div class="center"><button class="btn btn-primary" type="submit">Confirm Attendance</button></div>
+          </form>
+          <div id="thanks" class="glass thanks" role="status" hidden></div>
+        </div>
+        <div id="wish-list-wrap" hidden>
+          <p class="kicker center" style="margin:40px 0 16px">LỜI CHÚC TRÊN THIẾT BỊ NÀY</p>
+          <ul id="wish-list" class="wish-list"></ul>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="sec center foot">
+        <div class="reveal">
+          <h2 class="title sm">THANK YOU FOR BEING PART OF MY JOURNEY</h2>
+          <p class="foot-p">Cảm ơn bạn đã đồng hành và trở thành một phần trong hành trình của mình.</p>
+          <p class="foot-p">Sự hiện diện của mọi người chính là món quà ý nghĩa nhất mà mình vô cùng trân quý trong ngày vui này.</p>
+          <p class="foot-name">NGUYỄN THỊ THANH ANH</p>
+          <p class="kicker">GRADUATION 2026</p>
+          <div class="foot-btns">
+            <button class="btn btn-ghost" id="copy">Copy Invitation Link</button>
+            <button class="btn btn-primary" id="share">Share Invitation</button>
+          </div>
+          <p class="toast" id="toast" role="status"></p>
+        </div>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<!-- Butterflies -->
+<div class="bfl-layer" id="bfl" aria-hidden="true"></div>
+
+<!-- Intro envelope -->
+<section class="intro" id="intro">
+  <div class="intro-bg"><canvas class="sparkles" data-count="20" aria-hidden="true"></canvas></div>
+  <div class="intro-stage">
+    <p class="intro-top rise" style="animation-delay:.2s">A SPECIAL INVITATION FOR YOU</p>
+    <div class="env-shift">
+      <button type="button" class="env rise" id="env" style="animation-delay:.6s" aria-label="Chạm để mở thư mời">
+        <div class="env-back"></div>
+        <div class="env-slot"><div class="env-card" id="env-card"></div></div>
+        <svg class="env-pocket" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="pl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfe2f7"/><stop offset="1" stop-color="#d9e8f8"/></linearGradient>
+            <linearGradient id="pb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f1fd"/><stop offset="1" stop-color="#cfe2f6"/></linearGradient>
+          </defs>
+          <path d="M0 0 150 110 0 200Z" fill="url(#pl)"/>
+          <path d="M300 0 150 110 300 200Z" fill="url(#pl)"/>
+          <path d="M0 200 150 92 300 200Z" fill="url(#pb)" stroke="#fff" stroke-opacity=".8"/>
+        </svg>
+        <div class="env-flap">
+          <svg viewBox="0 0 300 120" preserveAspectRatio="none"><defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b7d3f1"/><stop offset="1" stop-color="#bcd7f3"/></linearGradient></defs><path d="M0 0H300L150 118Z" fill="url(#fl)" stroke="#fff" stroke-opacity=".8" stroke-width="1.2"/></svg>
+        </div>
+        <div class="env-seal"><svg viewBox="0 0 48 48" width="46%" height="46%" aria-hidden="true"><path d="M24 9 3 19l21 10 21-10z" fill="#fff"/><path d="M12 25v9c0 3 5.300 6 12 6s12-3 12-6v-9l-12 5.700z" fill="#fff" fill-opacity=".8"/><path d="M42 20.500v12" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="42" cy="35" r="2.300" fill="#fff"/></svg></div>
+      </button>
+    </div>
+    <p class="intro-hint hint-pulse" id="hint">CHẠM VÀO THƯ ĐỂ MỞ</p>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
