@@ -488,9 +488,9 @@ const music = (function () {
     ic.innerHTML = attending
       ? `<svg viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><path d="M24 10 4 19.5 24 29l20-9.5Z" fill="currentColor"/><path d="M12 25v8.5c0 3 5.4 5.5 12 5.5s12-2.5 12-5.5V25l-12 5.5Z" fill="currentColor" fill-opacity=".82"/><path d="M41 21v11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="41" cy="34.5" r="2.3" fill="currentColor"/></svg>`
       : `<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.5-9.2C1 8 3.2 4.5 6.8 4.5c2 0 3.7 1.1 5.2 3 1.5-1.9 3.2-3 5.2-3 3.6 0 5.8 3.5 4.3 6.8-2 4.6-9.5 9.2-9.5 9.2Z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
-    const h = Object.assign(document.createElement("h3"), { textContent: attending ? `Cảm ơn ${last} đã dành thời gian đến chung vui!` : `Cảm ơn ${last} đã gửi lời chúc!` });
+    const h = Object.assign(document.createElement("h3"), { textContent: attending ? `Cảm ơn ${last} đã nhận lời tham dự!` : `Cảm ơn ${last} đã gửi lời chúc!` });
     const p = Object.assign(document.createElement("p"), { textContent: attending
-      ? "Mình rất mong được gặp bạn vào ngày 26/12. Sự hiện diện của bạn là món quà tuyệt vời nhất."
+      ? "Sự hiện diện của bạn là món quà tuyệt vời nhất! ❤️"
       : "Rất tiếc vì bạn không thể đến, hy vọng chúng ta sẽ sớm có dịp hội ngộ nhé! 💗" });
     t.append(ic, h, p);
     if (!savedToServer) {
