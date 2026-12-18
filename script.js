@@ -487,7 +487,7 @@ const music = (function () {
     const h = Object.assign(document.createElement("h3"), { textContent: attending ? `Cảm ơn ${last} đã dành thời gian đến chung vui!` : `Cảm ơn ${last} đã gửi lời chúc!` });
     const p = Object.assign(document.createElement("p"), { textContent: attending
       ? "Mình rất mong được gặp bạn vào ngày 26/12. Sự hiện diện của bạn là món quà tuyệt vời nhất."
-      : "Mình rất tiếc vì không có bạn bên cạnh, nhưng những lời chúc của bạn khiến mình thật sự trân trọng." });
+      : "Rất tiếc vì bạn không thể đến, hy vọng chúng ta sẽ sớm có dịp hội ngộ nhé! 💗" });
     t.append(ic, h, p);
     if (!savedToServer) {
       t.append(Object.assign(document.createElement("p"), { className: "warn", textContent: "⚠ Chưa kết nối Upstash Redis trên Vercel: lời chúc đang lưu tạm trên thiết bị này." }));
