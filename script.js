@@ -415,7 +415,12 @@ const music = (function () {
       }
       head.append(author, meta);
       const m = document.createElement("p"); m.className = "wish-msg"; m.textContent = w.message;
-      li.append(head, m);
+      const foot = document.createElement("div"); foot.className = "wish-foot";
+      const badge = document.createElement("span");
+      badge.className = `wish-att ${w.attending ? "yes" : "no"}`;
+      badge.textContent = w.attending ? "✦ Sẽ tham dự" : "Không tham dự";
+      foot.append(badge);
+      li.append(head, m, foot);
       list.append(li);
     });
   };

@@ -181,11 +181,17 @@ fieldset{border:0;min-width:0}
 .wish-del:hover{background:#d6486f;color:#fff;border-color:#d6486f}
 .wish-del:disabled{opacity:.5;cursor:wait}
 .wish-msg{margin-top:8px;font-size:.94rem;line-height:1.55;font-weight:400;color:#687f9f;white-space:pre-line;overflow-wrap:anywhere}
+.wish-foot{margin-top:10px;display:flex;justify-content:flex-end}
+.wish-att{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:500;line-height:1.2;
+  padding:4px 10px;border-radius:999px;white-space:nowrap}
+.wish-att.yes{color:#c96b8f;background:rgba(246,219,230,.55);border:1px solid rgba(217,163,186,.55)}
+.wish-att.no{color:#7c8ca3;background:rgba(220,231,244,.6);border:1px solid rgba(173,195,220,.5)}
 @media(max-width:480px){
   .wish-list{max-height:420px;gap:12px;padding:2px 4px 14px 2px}
   .wish-list li{padding:14px 16px}
   .wish-author{font-size:.95rem}
   .wish-msg{font-size:.9rem}
+  .wish-att{font-size:11px;padding:3px 9px}
 }
 
 /* Footer */
