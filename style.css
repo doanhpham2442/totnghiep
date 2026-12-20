@@ -6,7 +6,7 @@
   --glass:rgba(255,255,255,.55); --glass-line:rgba(255,255,255,.85);
   --serif:'Playfair Display',Georgia,serif;
   --script:'Dancing Script',cursive;
-  --sans:'Inter',system-ui,sans-serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol','Noto Color Emoji',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -181,6 +181,7 @@ fieldset{border:0;min-width:0}
 .wish-del:hover{background:#d6486f;color:#fff;border-color:#d6486f}
 .wish-del:disabled{opacity:.5;cursor:wait}
 .wish-msg{margin-top:8px;font-size:.94rem;line-height:1.55;font-weight:400;color:#687f9f;white-space:pre-line;overflow-wrap:anywhere}
+.wish-q{display:none}
 .wish-foot{margin-top:10px;display:flex;justify-content:flex-end}
 .wish-att{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:500;line-height:1.2;
   padding:4px 10px;border-radius:999px;white-space:nowrap}
@@ -193,8 +194,7 @@ fieldset{border:0;min-width:0}
   .wish-meta{display:none}
   .wish-meta:has(.wish-del){display:flex;justify-content:flex-end;grid-column:1 / -1;grid-row:1;margin-bottom:8px}
   .wish-msg{grid-column:1 / -1;grid-row:2;margin-top:0;font-size:.93rem;line-height:1.58;color:var(--ink)}
-  .wish-msg::before{content:"“"}
-  .wish-msg::after{content:"”"}
+  .wish-q{display:inline;font-family:var(--serif)}
   .wish-author{grid-column:1;grid-row:3;align-self:end;margin-top:14px;font-size:.86rem}
   .wish-att{grid-column:2;grid-row:3;align-self:end;margin-top:14px;font-size:11.5px;padding:3px 10px}
 }

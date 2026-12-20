@@ -414,7 +414,13 @@ const music = (function () {
         meta.append(del);
       }
       head.append(author, meta);
-      const m = document.createElement("p"); m.className = "wish-msg"; m.textContent = w.message;
+      const m = document.createElement("p"); m.className = "wish-msg";
+      const qOpen = Object.assign(document.createElement("span"), { className: "wish-q", textContent: "\u201C" });
+      const msgText = Object.assign(document.createElement("span"), { className: "wish-text", textContent: w.message });
+      const qClose = Object.assign(document.createElement("span"), { className: "wish-q", textContent: "\u201D" });
+      qOpen.setAttribute("aria-hidden", "true");
+      qClose.setAttribute("aria-hidden", "true");
+      m.append(qOpen, msgText, qClose);
       const foot = document.createElement("div"); foot.className = "wish-foot";
       const badge = document.createElement("span");
       badge.className = `wish-att ${w.attending ? "yes" : "no"}`;
